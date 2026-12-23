@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldbreed</title>
+<meta name="description" content="A machine evolves, from nothing, the silliest way to press your button. Move the button and it works out a new one.">
+<meta property="og:title" content="Goldbreed">
+<meta property="og:description" content="A machine evolves, from nothing, the silliest way to press your button.">
+<meta property="og:image" content="https://ayazai.github.io/goldbreed/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 10h14v5H1z' fill='%231b1410'/%3E%3Cpath d='M3 10c0-9 10-9 10 0z' fill='%23e8311f'/%3E%3C/svg%3E">
+<style>
+/*FONTS*/
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2348c7;color:#fffaf0;font:17px/1.45 Balsamiq,"Comic Neue",sans-serif;display:grid;grid-template-columns:min(calc(100vh - 58px),64vw) minmax(0,1fr);color-scheme:light}
+#stage{position:sticky;top:0;align-self:start;background:#ffc91f;border-right:5px solid #1b1410;line-height:0}
+canvas{width:100%;aspect-ratio:1;display:block;touch-action:pan-y;cursor:default}
+#say{margin:0;max-width:none;padding:.45em 1em;background:#fffaf0;color:#1b1410;border-top:5px solid #1b1410;font-size:clamp(16px,2.4vmin,22px);line-height:1.2;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
+main{padding:clamp(20px,3.4vw,48px);display:flex;flex-direction:column;gap:20px;max-width:680px}
+h1{font:900 clamp(52px,6.4vw,92px)/.9 Londrina,Impact,sans-serif;margin:0;letter-spacing:.005em}
+p{margin:0;max-width:34em}
+h2{font:900 30px/1 Londrina,Impact,sans-serif;margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+button,input{font:inherit;color:#1b1410;min-height:48px;border:4px solid #1b1410;border-radius:12px;padding:8px 18px;background:#fffaf0}
+button{font-weight:700;cursor:pointer;box-shadow:0 5px 0 #1b1410}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #1b1410}
+#go{background:#e8311f;color:#fff;font:900 30px/1 Londrina,Impact,sans-serif;padding:14px 28px;min-height:64px}
+:focus-visible{outline:4px solid #ffc91f;outline-offset:3px}
+label{display:grid;gap:4px;font-weight:700}
+input{width:12em}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+ol li{counter-increment:n;display:flex;gap:12px;align-items:baseline;padding:5px 0;color:#d5defa}
+ol li::before{content:counter(n);font:900 20px/28px Londrina,Impact,sans-serif;flex:none;width:28px;height:28px;border-radius:50%;text-align:center;background:#fffaf0;color:#1b1410}
+ol li.on{color:#fff}
+ol li.on::before{background:#e8311f;color:#fff}
+#count{font:900 30px/1 Londrina,Impact,sans-serif;color:#ffc91f}
+small{font-size:15px;color:#d5defa}
+a{color:#ffc91f}
+[hidden]{display:none!important}
+@media(max-width:860px){body{display:block}#stage{position:sticky;top:0;z-index:1;border:0;border-bottom:5px solid #1b1410}main{padding:20px 16px 48px;max-width:none}h1{font-size:52px}.row>button{flex:1 1 auto;padding-inline:12px}#go{font-size:27px;padding-inline:8px}}
+</style>
+<div id="stage"><canvas id="c" aria-label="The machine. Drag the red button or any part to move it."></canvas><p id="say" role="status"></p></div>
+<main>
+  <h1>Goldbreed</h1>
+  <p>This machine evolved to press one button in as many steps as possible. Nobody designed it. Drag the red button somewhere else, and evolution will find another silly way to reach it.</p>
+  <div class="row"><button id="go">Press to press the button</button></div>
+  <div class="row"><button id="zero">Evolve from nothing</button><button id="more">Add more steps</button></div>
+  <div class="row"><label for="label">What does your button say?<input id="label" maxlength="14" autocomplete="off"></label><button id="share">Copy link</button><button id="mute" aria-pressed="false">Sound on</button></div>
+  <h2 id="count"></h2>
+  <ol id="list"></ol>
+  <h2>How it works</h2>
+  <p>It copies a machine, changes one thing at random, and runs the physics. Better machines get to have copies of their own. It does this thousands of times, right here in your browser. There's no neural network.</p>
+  <p>Every step has to matter. If the button still gets pressed with one step taken away, the machine doesn't count.</p>
+  <small>The first machine you see was evolved beforehand with the same code. Parts stay frozen until something touches them. <a href="https://github.com/AyazAI/goldbreed">Code on GitHub</a>, MIT licence. Not connected to Rube Goldberg Inc.</small>
+</main>
+<script id="engine">/*ENGINE*/</script>
+<script>/*PAGE*/</script>
+</html>
